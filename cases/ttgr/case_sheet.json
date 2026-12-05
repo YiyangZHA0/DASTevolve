@@ -1,0 +1,91 @@
+{
+  "schema_version": "ast_case_sheet_v1",
+  "case_name": "ttgr",
+  "readiness": {
+    "runtime": "gpu_four_state_multistate",
+    "biological_specificity": "prediction_only_requires_reporter_validation"
+  },
+  "design_goal": {
+    "primary": "Redesign TtgR across the editable alpha4 hinge, alpha5 pocket, and alpha6 coupling modules to favor naltrexone over endoxifen and tamoxifen while retaining apo fold and homodimer integrity.",
+    "formal_success_definition": "Candidates must satisfy the sequence contract across the editable pocket/hinge modules (up to 12 substitutions), pass four-state fold and dimer guardrails, and improve naltrexone target pocket score, naltrexone-over-counter relative margin, and apo-to-holo allosteric transition geometry."
+  },
+  "dual_ast_scope": {
+    "executable_functional_nodes": [
+      "T_F01_naltrexone_target_on_proxy",
+      "T_F02_counter_relative_margin_proxy",
+      "T_F05_ligand_to_DBD_transition_proxy"
+    ],
+    "case_owned_semantic_guardrails": [
+      "T_F03_apo_repression_guardrail",
+      "T_F04_DNA_recognition_guardrail",
+      "T_F06_dimerization_guardrail",
+      "T_F07_fold_guardrail",
+      "T_F08_cross_reactivity_audit",
+      "T_F09_secondary_site_audit"
+    ]
+  },
+  "state_success_criteria": {
+    "positive_signals": [
+      "All four states (apo, naltrexone, endoxifen, tamoxifen) evaluate the same candidate protein sequence.",
+      "All four state structures retain finite confidence and homodimer integrity.",
+      "Naltrexone pocket engagement improves relative to the worst counter-ligand (endoxifen or tamoxifen).",
+      "Apo-to-naltrexone allosteric transition geometry improves without disrupting the preserved core or dimer interface."
+    ],
+    "failure_signals": [
+      "Any substitution outside the active AST selector or outside the editable alpha4/alpha5/alpha6 spans.",
+      "More than twelve substitutions from WT.",
+      "Missing state structures, severe confidence loss in any state, or apparent selectivity caused by fold/dimer loss."
+    ]
+  },
+  "residue_level_constraints": {
+    "indexing": "zero_based_end_exclusive",
+    "allowed_spans": [
+      [
+        53,
+        79
+      ],
+      [
+        83,
+        116
+      ]
+    ],
+    "editable_position_count": 59,
+    "allowed_alphabet": "ACDEFGHIKLMNPQRSTVWY",
+    "per_round_active_budget": {
+      "minimum_positions": 4,
+      "maximum_positions": 24
+    },
+    "candidate_mutation_budget": {
+      "maximum_substitutions": 12
+    },
+    "policy": "LLM preferences are soft within the 20 standard amino acids across the 59 editable positions; the evaluator fails closed on out-of-scope or over-budget mutations."
+  },
+  "objective_thresholds": {
+    "sequence_contract": {
+      "hard_gate": true,
+      "pass_min": 1.0
+    },
+    "multistate_evidence": {
+      "hard_gate": true,
+      "pass_min": 1.0
+    },
+    "fold_confidence_floor": {
+      "hard_gate": true,
+      "pass_min": 0.45
+    },
+    "target_pocket_proxy": {
+      "direction": "maximize"
+    },
+    "counter_relative_margin_proxy": {
+      "direction": "maximize"
+    },
+    "allosteric_transition_proxy": {
+      "direction": "maximize"
+    }
+  },
+  "provisional_assumptions": [
+    "Endoxifen (Z-isomer, PubChem CID 10090750) and tamoxifen (Z-isomer, PubChem CID 2733526) use explicit isomeric SMILES.",
+    "Naltrexone uses an explicit RCSB chemical-component SMILES because the installed CCD cache lacks YOE.",
+    "One protein entity with count two represents the same-sequence TtgR homodimer in every state."
+  ]
+}

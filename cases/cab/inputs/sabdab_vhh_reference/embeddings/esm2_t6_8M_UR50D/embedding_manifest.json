@@ -1,0 +1,84 @@
+{
+  "device_used": "cpu",
+  "hostname": "redacted",
+  "matrices": {
+    "cdr1": {
+      "all_finite": true,
+      "dtype": "float32",
+      "norm_max": 1.0000001192092896,
+      "norm_min": 0.9999998211860657,
+      "path": "cdr1.npy",
+      "sha256": "ec55477053c49b814cc255681383e8f2a153b9ed4b997a0951b45fe5e1e432a9",
+      "shape": [
+        987,
+        320
+      ]
+    },
+    "cdr2": {
+      "all_finite": true,
+      "dtype": "float32",
+      "norm_max": 1.0000001192092896,
+      "norm_min": 0.9999998211860657,
+      "path": "cdr2.npy",
+      "sha256": "576ef0fda40f9eba8214b219ae2560e9eb6e34ca1ae07fa7256a8a72f185b7f6",
+      "shape": [
+        987,
+        320
+      ]
+    },
+    "cdr3": {
+      "all_finite": true,
+      "dtype": "float32",
+      "norm_max": 1.0000001192092896,
+      "norm_min": 0.9999998211860657,
+      "path": "cdr3.npy",
+      "sha256": "7fbb3e64a7e8b72626f0dc8a141a0ef3cc1ed93637b7bcc055b32eda1b5d71a8",
+      "shape": [
+        987,
+        320
+      ]
+    },
+    "framework": {
+      "all_finite": true,
+      "dtype": "float32",
+      "norm_max": 1.0000001192092896,
+      "norm_min": 0.9999998211860657,
+      "path": "framework.npy",
+      "sha256": "3e2b82f578973425691d5d6421798ad207e16144ffb08e3d1c475796cf3fb933",
+      "shape": [
+        987,
+        320
+      ]
+    },
+    "whole_vhh": {
+      "all_finite": true,
+      "dtype": "float32",
+      "norm_max": 1.000000238418579,
+      "norm_min": 0.9999997615814209,
+      "path": "whole_vhh.npy",
+      "sha256": "a5c8853b0eb4a77b9e42a629d8b227ec6a9a3b72b80f027d15345eeccedf3b00",
+      "shape": [
+        987,
+        320
+      ]
+    }
+  },
+  "metadata": {
+    "path": "embedding_metadata.csv",
+    "sha256": "9e3bfccf2c5941c8ec101d15704ed8efd75281f140224baa8709a4357c899cf4"
+  },
+  "model_dir": "${ASTEVOLVE_CAB_LYS3_ESM2_MODEL}",
+  "model_files_sha256": {
+    "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+    "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+    "pytorch_model.bin": "9edcf393212f3a26684cd68ca8095ec43c2c341ee0fcc3ba7a4d3a47c5dc138f",
+    "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03"
+  },
+  "normalization": "row-wise L2",
+  "pooling": "mean of non-special residue token final hidden states",
+  "python_version": "3.12.3",
+  "row_count": 987,
+  "schema_version": "cab_lys3.sabdab_vhh_embedding_index.v1",
+  "similarity": "exact cosine via normalized NumPy matrix dot product",
+  "torch_version": "2.8.0a0+5228986c39.nv25.06"
+}

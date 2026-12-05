@@ -1,0 +1,24 @@
+{
+  "schema_version": "astevolve.case_manifest.v1",
+  "case_id": "ttgr",
+  "name": "TtgR four-state naltrexone selectivity design",
+  "task_type": "multistate_allosteric_transcription_factor_design",
+  "design_state_path": "design_state.json",
+  "memory_path": "memory.yaml",
+  "entry_program": "initial_program.py",
+  "config_path": "config.yaml",
+  "scientific_spec": "public_case_spec.json",
+  "lifecycle": {
+    "schema_version": "astevolve.case_lifecycle.v1",
+    "status": "active",
+    "default_eligible": true,
+    "smoke_eligible": true,
+    "formal_eligible": true,
+    "explicit_run_only": true
+  },
+  "launcher_defaults": {
+    "inner_iterations": 20,
+    "progen_weight": 0.0
+  },
+  "notes": "Evaluates apo, naltrexone, endoxifen, and tamoxifen states across the editable alpha4 hinge, alpha5 pocket, and alpha6 coupling modules."
+}

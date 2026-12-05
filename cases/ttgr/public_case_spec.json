@@ -1,0 +1,85 @@
+{
+  "schema_version": "ttgr.public_runtime_spec.v2",
+  "case_id": "ttgr",
+  "protein": {
+    "name": "TtgR",
+    "source_chain_id": "T",
+    "length": 210,
+    "sequence": "MVRRTKEEAQETRAQIIEAAERAFYKRGVARTTLADIAELAGVTRGAIYWHFNNKAELVQALLDSLHETHDHLARASESEDEVDPLGCMRKLLLQVFNELVLDARTRRINEILHHKCEFTDDMCEIRQQRQSAVLDCHKGITLALANAVRRGQLPGELDAERAAVAMFAYVDGLIRRWLLLPDSVDLLGDVEKWVDTGLDMLRLSPALRK"
+  },
+  "design_contract": {
+    "indexing": "zero_based_end_exclusive",
+    "editable_modules": [
+      {
+        "node_id": "T_S08_alpha4_hinge_and_pocket",
+        "span": [
+          53,
+          79
+        ]
+      },
+      {
+        "node_id": "T_S10_alpha5_pocket",
+        "span": [
+          83,
+          103
+        ]
+      },
+      {
+        "node_id": "T_S11_alpha6_pocket",
+        "span": [
+          103,
+          116
+        ]
+      }
+    ],
+    "editable_spans": [
+      [
+        53,
+        79
+      ],
+      [
+        83,
+        116
+      ]
+    ],
+    "editable_position_count": 59,
+    "allowed_residues": "ACDEFGHIKLMNPQRSTVWY",
+    "max_candidate_mutations": 12,
+    "active_ast_positions_per_round": [
+      4,
+      24
+    ],
+    "active_structural_nodes_per_round": [
+      1,
+      6
+    ],
+    "all_other_positions": "preserve_parent"
+  },
+  "states": [
+    {
+      "name": "candidate_apo",
+      "status": "active",
+      "role": "fold/dimer and apo-repression structural guardrail"
+    },
+    {
+      "name": "candidate_plus_naltrexone",
+      "status": "active",
+      "role": "target-ligand structural proxy",
+      "ligand_id": "NAL"
+    },
+    {
+      "name": "candidate_plus_endoxifen",
+      "status": "active",
+      "role": "relative counter-ligand structural proxy",
+      "ligand_id": "END",
+      "pubchem_cid": 10090750
+    },
+    {
+      "name": "candidate_plus_tamoxifen",
+      "status": "active",
+      "role": "relative counter-ligand structural proxy",
+      "ligand_id": "TAM",
+      "pubchem_cid": 2733526
+    }
+  ]
+}

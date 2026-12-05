@@ -1,0 +1,6 @@
+numpy
+pyarrow
+torch
+transformers>=4.30,<5
+huggingface_hub
+safetensors

@@ -1,0 +1,1 @@
+The reference sequence and construct numbering follow UniProtKB Q13009. [Q13009](https://www.uniprot.org/uniprotkb/Q13009/entry) · [UniProt license](https://www.uniprot.org/help/license) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

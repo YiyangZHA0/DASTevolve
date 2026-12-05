@@ -1,0 +1,9 @@
+case_id: ttgr
+schema_version: ast_case_memory_v1
+stable_priors:
+  aa_prior:
+    note: Standard 20 amino acids are permitted across the 59 editable alpha4/alpha5/alpha6 positions; the DNA-binding domain and dimerization core remain frozen.
+adaptive_memory:
+  recent_runs: []
+  motif_memory: {}
+  node_level_statistics: {}

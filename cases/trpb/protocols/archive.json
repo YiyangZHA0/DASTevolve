@@ -1,0 +1,50 @@
+{
+  "experiment": "archive",
+  "official_test_labels_may_be_read": false,
+  "episode_seeds": [
+    64,
+    65,
+    66,
+    67
+  ],
+  "data": {
+    "hidden_candidate_role": "dev",
+    "sequence_and_experimental_target_are_real": true,
+    "fit_role": "fit_train"
+  },
+  "evolution": {
+    "rounds": 12,
+    "batch_size": 16,
+    "environment_shift_before_round": 7,
+    "same_query_budget_across_arms": true,
+    "query_without_replacement": true,
+    "gpu_refit_after_every_batch": true
+  },
+  "objective": {
+    "experimental_activity_weight": 0.25,
+    "executable_dual_ast_program_weight": 0.75,
+    "normalization": "training split mean and standard deviation only",
+    "phase_a_program_seed_offset": 3000,
+    "phase_b_program_seed_offset": 4000
+  },
+  "arms": [
+    "full_dast_llm_dual_ast",
+    "static_dast",
+    "single_ast_llm",
+    "flat_llm_memory",
+    "bayesian_ridge_onehot",
+    "random_search",
+    "oracle_dast_upper_bound"
+  ],
+  "program_revisions": {
+    "rounds": [
+      2,
+      7
+    ]
+  },
+  "gpu": {
+    "device": "cuda:0",
+    "cpu_model_fallback": false,
+    "ridge_alpha": 0.1
+  }
+}
